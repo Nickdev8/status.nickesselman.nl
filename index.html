@@ -1,26 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Status</title>
-</head>
-<body>
-    <div id="s">IDLE</div>
-    <div id="status-text" style="font-weight: bold; margin: 10px 0;"></div>
-    <ul id="parts-list"></ul>
-    
-    <img id="a" width="200">
-    <div id="n"></div>
-    <div id="r"></div>
-    <div id="b" style="border: 1px solid black; width: 200px; height: 10px;">
-        <div id="p" style="background: black; height: 100%; width: 0%;"></div>
-    </div>
-    <div>
-        <span id="curr">0:00</span> / <span id="dur">0:00</span>
-    </div>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="album" aria-label="Current status and music card">
+        <div class="album__player">
+          <header class="album__song">
+            <div class="album__song__meta-row">
+              <span id="s" class="album__song__position">IDLE</span>
+              <span id="r" class="album__song__album">Waiting for album…</span>
+            </div>
+            <h1 id="n" class="album__song__title">Nothing playing</h1>
+            <p id="artist" class="album__song__artist">
+              Spotify data will show up here.
+            </p>
+            <p id="status-text" class="album__status">Just chilling...</p>
+          </header>
 
-    <hr>
-    <pre id="raw-state" style="font-size: 10px; color: #666;"></pre>
+          <div class="album__song__scrubber">
+            <div id="b" class="album__progress" aria-hidden="true">
+              <div id="p" class="album__progress-fill"></div>
+            </div>
+            <div class="album__song__timing">
+              <span id="curr" class="album__song__current-time">0:00</span>
+              <span id="dur" class="album__song__full-length">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <img id="a" class="album__art album__art--empty" alt="Album artwork" />
+      </section>
+
+      <pre id="raw-state" class="status-panel__raw">{}</pre>
+    </main>
 
     <script src="main.js"></script>
-</body>
+  </body>
 </html>
