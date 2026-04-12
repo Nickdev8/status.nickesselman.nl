@@ -1,0 +1,9 @@
+services:
+  status-site:
+    image: nginx:alpine
+    container_name: status-nickesselman-site
+    restart: unless-stopped
+    ports:
+      - "3022:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
