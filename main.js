@@ -45,7 +45,8 @@ async function fetchAll() {
       fetch("https://api.nickesselman.nl/device-state").then((r) => r.json()),
       fetch("https://api.nickesselman.nl/phone-state").then((r) => r.json()),
     ]);
-
+    spotify.data.item.album.available_markets = 'XX';
+    spotify.data.item.available_markets = 'XX';
     state = { spotify, fitbit, device, phone };
     lastFetch = Date.now();
 
